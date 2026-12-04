@@ -1,0 +1,24 @@
+<div class="card mt-4" *ngIf="arrearRows.length>0">
+    <div class="card-header">Arrear Details</div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+            <tr>
+            <td>Year</td>
+            <td>Annual Tax</td>
+            <td>Fine</td>
+            <td>Total</td>
+            <td>Duration in month</td>
+        </tr>
+        <tbody>
+            <tr *ngFor="let ar of arrearRows;let i=index">
+                <td>{{ar.year}}</td>
+                <td>{{ar.annualTax}}</td>
+                <td>{{ar.fine | number :'1.2-2'}}</td>
+                <td>{{ar.total | number :'1.2-2'}}</td>
+                <td>{{ar.duration}}</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</div>

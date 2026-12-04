@@ -1,0 +1,22 @@
+<div class="card mb-2 mt-4">
+    <div class="card-header">Tax Summary</div>
+    <div class="card-body">
+        <table class="table">
+            <!-- <pre>{{taxSummary|json}}</pre> -->
+            <tr>
+                <td>Total Annual Tax</td>
+                <td>:</td>
+                <td>{{taxSummary.totalAnnualTax | number:'1.2-2'}}₹</td>
+                <td>Total Arrear</td>
+                <td>:</td>
+                <td>{{taxSummary.totalArrear | number:'1.2-2'}}₹</td>
+                <td>Current Fine</td>
+                <td>:</td>
+                <td>{{taxSummary.currentFine |number:'1.2-2'}}₹</td>
+                <td>Total Tax</td>
+                <td>:</td>
+                <td>{{taxSummary.totalTax | number:'1.2-2'}}₹</td>
+            </tr>
+        </table>
+    </div>
+</div>

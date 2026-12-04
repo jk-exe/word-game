@@ -1,0 +1,16 @@
+.grid-container {
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2px;
+  }
+  
+  .grid-item {
+    display: inline-block;
+    width: 10vw;
+    height: 10vh;
+    background-color: lightblue;
+    text-align: center;
+    line-height: 50px;
+    border: 1px solid #000;
+  }
+  

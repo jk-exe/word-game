@@ -1,0 +1,66 @@
+<div class="card mb-2 mt-4">
+    <div class="card-header">Floor Details</div>
+    <div class="card-body">
+        <button class="btn btn-sm btn-success"(click)="addMoreFloor($event)">Add more</button>
+        <div class="table-responsive">
+
+        <table class="table" #floorTable>
+            <thead>
+                <th>#</th>
+                <th>Floor No</th>
+                <!-- <th>Floor Type</th> -->
+                <th>Const. Year</th>
+                <th>Const.Type</th>
+                <th>Total Area</th>
+                <th>Taxable Area</th>
+                <th>Unit Rate</th>
+                <th>Use Factor</th>
+                <th>Occ Factor</th>
+                <th>Annual Tax(₹)</th>
+            </thead>
+            <tbody>
+                <tr *ngFor="let floor of florrRows; let i = index">
+                    <td><a href="javascript:void(0);" *ngIf="i>0" (click)="removeRow(i)"><img style="height: 15px;width: 15px;cursor: pointer;" src="./assets/delete.png" alt=""></a></td>
+                    <td>{{floor.floorName}}</td>
+                    <!-- <td><input type="text" value="{{floor.floorType}}"></td> -->
+                    <td>{{floor.constYear}}</td>
+                    <td>
+                        <select  name="" id="" (change)="checkAndUpdateTax($event,i,'constType')">
+                        <option value="1">Residential</option>
+                        <option value="2">Commercial</option>
+                    </select>
+                    </td>
+                    <td><input style="width: 100px;" (blur)="checkAndUpdateTax($event,i,'floorArea')" type="text" value="{{floor.floorArea}}" (keypress)="onKeyPressCheckNumeric($event)"></td>
+                    <td><input style="width: 100px;" readonly type="text" value="{{floor.floorTaxableArea}}"></td>
+                    <td><input style="width: 100px;" type="text"  (blur)="checkAndUpdateTax($event,i,'unitRate')" (keypress)="onKeyPressCheckNumeric($event)" value="{{floor.unitRate}}"></td>
+                    <td><input style="width: 100px;" type="text" (blur)="checkAndUpdateTax($event,i,'useFactor')" (keypress)="onKeyPressCheckNumeric($event)" value="{{floor.useFactor}}">
+                    </td>
+                    <td><select name="" id="" (change)="checkAndUpdateTax($event,i,'occFactor')">
+                        <option value="1">Owned</option>
+                        <option value="2">Rented</option>
+                    </select></td>
+                    <td><input style="width: 100px;" type="text" readonly  value="{{floor.annualTax | number:'1.2-2'}}">&nbsp;<a (click)="taxCalucation($event,i)"><img  style="height: 20px;width: 20px;cursor: pointer;" src="./assets/help.png" alt=""></a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade modal-md" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">{{modalData?.title}}</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div style='font-size:20px;' [innerHTML]="modalData?.content"></div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>

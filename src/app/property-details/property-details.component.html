@@ -1,0 +1,45 @@
+<div class="card mt-4">
+    <div class="card-header">Property Details</div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-12">
+          <div class="form-group">
+            <label>Land Type</label>
+            <select class="form-control" (change)="onLandTypeChange($event)" [(ngModel)]="selectedLandType">
+              <option value="">-select-</option>
+              <option *ngFor="let opt of landType" [value]="opt.key" >{{opt.value|uppercase}}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Road Type</label>
+            <select class="form-control" [(ngModel)]="selectedRoadType" (change)="onRoadTypeChange($event)">
+              <option value="">-select-</option>
+              <option *ngFor="let opt of roadTypes" [value]="opt.value" >{{opt.key}}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="">Acqusition Year</label>
+            <input type="text" (keypress)="onKeyPressCheckNumeric($event)" [(ngModel)]="acqusitionYear" (change)="setAcqYear($event)"  class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="">Last Paid Year</label>
+            <input type="text" (keypress)="onKeyPressCheckNumeric($event)" class="form-control" [(ngModel)]="lastPaidYear" (blur)="setLastPaidYear($event)">
+          </div>
+          <div class="form-group">
+            <label>Total Area</label>
+            <input type="text" (keypress)="onKeyPressCheckNumeric($event)" [(ngModel)]="totalArea" name="total" class="form-control">
+          </div>
+          <div class="form-group"   [ngStyle]="{'display':isShowBuiltUpArea?'block':'none'}">
+            <label>Builtup Area</label>
+            <input  type="text" [(ngModel)]="builtUpArea" (keypress)="onKeyPressCheckNumeric($event)"  (blur)="checkArea($event)" name="Built" class="form-control">
+            <small class="text-danger" *ngIf="builtUpError">{{builtUpErrorMsg}}</small>
+          </div>
+         
+          <div class="form-group">
+            <label for="">Vacant Land Area</label>
+            <input type="text" readonly class="form-control">
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="card">
+    <div class="card-header">Tax Configuration</div>
+    <form action="" #configForm (ngSubmit)="updateConfiguration()">
+    <div class="card-body">
+      <table class="table">
+        <tr>
+          <td>Annual tax rate</td>
+          <td colspan="2"><input type="text" (keypress)="onKeyPressCheckNumeric($event)" [(ngModel)]="configurationInput.annualTaxRate.annualTax" [ngModelOptions]="{standalone: true}" class="form-control"/></td>
+        </tr>
+        <tr>
+          <td>Taxable Area Setting</td>
+          <td><label for="">Residential</label>
+            <input type="text" (keypress)="onKeyPressCheckNumeric($event)" [(ngModel)]="configurationInput.taxableArea.residential" class="form-control" [ngModelOptions]="{standalone: true}"></td>
+          <td><label for="">Commercial</label>
+            <input type="text" (keypress)="onKeyPressCheckNumeric($event)" [(ngModel)]="configurationInput.taxableArea.commercial" class="form-control" [ngModelOptions]="{standalone: true}"></td>
+        </tr>
+        <tr>
+          <td>Occupancy Type</td>
+          <td><label for="">Owner</label><input (keypress)="onKeyPressCheckNumeric($event)" type="text" [(ngModel)]="configurationInput.occFactor.owner" [ngModelOptions]="{standalone: true}" class="form-control"></td>
+          <td><label for="">Rented</label><input (keypress)="onKeyPressCheckNumeric($event)" type="text" [(ngModel)]="configurationInput.occFactor.rented" [ngModelOptions]="{standalone: true}" class="form-control"></td>
+        </tr>    
+      </table>
+    </div>
+    <div class="card-footer">
+        <button class="btn btn-success btn-sm">Update</button>
+    </div>
+  </form>
+</div>

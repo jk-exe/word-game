@@ -1,4 +1,6 @@
+
 import { Component } from '@angular/core';
+//import { PropertyDetailsComponent } from './property-details/property-details.component'; // Import DragDropModule
 
 @Component({
   selector: 'app-root',
@@ -6,5 +8,11 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'wordquiz';
+  title = 'Property Tax Calculator';
+  selectedLandType:string='B';  
+  constructor(){
+    //console.log('from child',this.globalLandType);
+  }
+
+
 }
